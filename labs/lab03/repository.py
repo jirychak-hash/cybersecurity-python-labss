@@ -151,7 +151,10 @@ def create_record(data: dict) -> dict:
             if "foreign key" in message:
                 raise NotFoundError("Категорію не знайдено") from exc
             raise DuplicateError("Запис із таким code вже існує") from exc
-    record = get_record(cursor.lastrowid)
+    record_id = cursor.lastrowid
+    if record_id is None:
+        raise NotFoundError("Не вдалося створити запис")
+    record = get_record(record_id)
     if record is None:
         raise NotFoundError("Запис не знайдено")
     return record
@@ -236,8 +239,17 @@ def create_records_bulk(items: Iterable[dict]) -> list[dict]:
                             item["status"],
                         ),
                     )
-                    created_ids.append(cursor.lastrowid)
+                    record_id = cursor.lastrowid
+                    if record_id is None:
+                        raise NotFoundError("Не вдалося створити запис")
+                    created_ids.append(record_id)
         except sqlite3.IntegrityError as exc:
             raise DuplicateError("Запис із таким code вже існує") from exc
 
-    return [get_record(record_id) for record_id in created_ids]
+    created_records: list[dict] = []
+    for record_id in created_ids:
+        record = get_record(record_id)
+        if record is None:
+            raise NotFoundError("Створений запис не знайдено")
+        created_records.append(record)
+    return created_records

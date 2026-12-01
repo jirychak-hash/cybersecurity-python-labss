@@ -1,0 +1,9 @@
+{
+  "include": [
+    "labs",
+    "shared"
+  ],
+  "extraPaths": [
+    "."
+  ]
+}
