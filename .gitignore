@@ -1,0 +1,11 @@
+__pycache__/
+.ruff_cache/
+.venv/
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+labs/lab03/data/*.sqlite3
+labs/lab03/data/*.sqlite3-*
+labs/lab03/data/*.db
+labs/lab03/data/*.db-*

@@ -1,0 +1,11 @@
+{
+    "off_hours_alerts": [
+        "User 'u002' performed DOWNLOAD at 23:40:00 (Resource: /finance/payroll.csv) from IP 10.0.1.20",
+        "User 'u003' performed READ at 05:20:00 (Resource: /prod/secrets) from IP 10.0.1.30",
+        "User 'u005' performed DOWNLOAD at 22:05:00 (Resource: /finance/budget.xlsx) from IP 10.0.1.50",
+        "User 'u001' performed READ at 10:00:00 (Resource: /docs/weekend.txt) from IP 10.0.1.10",
+        "User 'u003' performed DELETE at 13:00:00 (Resource: /tmp/report.csv) from IP 10.0.1.30"
+    ],
+    "mass_download_alerts": [],
+    "total_records_processed": 29
+}
